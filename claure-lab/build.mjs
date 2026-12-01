@@ -5,8 +5,9 @@ import {createHash} from 'node:crypto';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const dist=path.join(root,'dist');
 const stylesheetVersion=createHash('sha256').update(fs.readFileSync(path.join(root,'styles.css'))).digest('hex').slice(0,12);
+const scriptVersion=createHash('sha256').update(fs.readFileSync(path.join(root,'site.js'))).digest('hex').slice(0,12);
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,'data',name+'.json'),'utf8'));
-const publications=read('publications'), research=read('research'), people=read('people');
+const publications=read('publications'), research=read('research'), people=read('people'), news=read('news');
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 fs.mkdirSync(dist,{recursive:true});
 fs.cpSync(path.join(root,'assets'),path.join(dist,'assets'),{recursive:true});
@@ -21,7 +22,7 @@ function layout(slug,title,body,classes='',baseOverride){
  const base=baseOverride??(slug?'../':'./');
  const nav=pages.map(([key,label])=>`<li><a href="${base}${key?key+'/':''}"${key===slug?' aria-current="page"':''}>${label}</a></li>`).join('');
  return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title==='Home'?'Claure Lab':title+' | Claure Lab')}</title><meta name="description" content="Claure Lab at the University of Virginia studies human–robot interaction, human-aligned AI, fairness, and safety-critical robots for emergency care."><meta name="theme-color" content="#ffffff"><link rel="icon" href="${base}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}styles.css?v=${stylesheetVersion}"><script src="${base}site.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title==='Home'?'Claure Lab':title+' | Claure Lab')}</title><meta name="description" content="Claure Lab at the University of Virginia studies human–robot interaction, human-aligned AI, fairness, and safety-critical robots for emergency care."><meta name="theme-color" content="#ffffff"><link rel="icon" href="${base}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}styles.css?v=${stylesheetVersion}"><script src="${base}site.js?v=${scriptVersion}" defer></script></head>
 <body data-base="${base}"><a class="skip" href="#main">Skip to content</a><header class="masthead"><nav class="nav-wrap" aria-label="Primary navigation"><a class="site-title" href="${base}">Claure Lab</a><ul class="nav-links" id="navigation">${nav}</ul><button class="icon-button search-toggle" aria-label="Toggle search" aria-expanded="false" aria-controls="search-panel">${searchIcon}</button><button class="icon-button menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">${menuIcon}</button></nav></header>
 <section class="search-panel" id="search-panel" aria-label="Site search" hidden><label for="site-search" class="search-status">Search Claure Lab</label><input id="site-search" class="search-field" type="search" placeholder="Enter your search term…" autocomplete="off"><p class="search-status" id="search-status" aria-live="polite">Type at least two characters to search the lab website.</p><ul class="search-results"></ul></section>
 <main class="page ${classes}" id="main">${body}</main><footer class="page-footer"><div class="footer-links"><a href="https://github.com/ClaureLab">${githubIcon}GitHub</a><a href="mailto:kam6vr@virginia.edu">${emailIcon}Email</a><a href="https://www.houstonclaure.com/">Houston Claure</a></div><p>© ${new Date().getFullYear()} Claure Lab · University of Virginia</p></footer></body></html>`;
@@ -30,7 +31,8 @@ const homeWelcome='Welcome to the Claure Lab at the University of Virginia.';
 const homeDescription='We study how robots and AI can understand and support human teams. Our research develops methods, tools, and algorithms that enable intelligent systems to make decisions aligned with human values and adapt to team dynamics. We apply our research to real-world challenges, such as developing robotic assistants that reduce clinician workload and enable more time for patient care in emergency departments.';
 const home=`<section class="hero home-hero" aria-label="Claure Lab group photo"><img class="hero-photo" src="./assets/images/lab-group-wide.jpg" width="2200" height="1311" alt="Claure Lab members together on the steps of the University of Virginia Rotunda" fetchpriority="high"></section>
 <div class="home-intro"><h1>${esc(homeWelcome)}</h1>
-<p>${esc(homeDescription)}</p></div>`;
+<p>${esc(homeDescription)}</p></div>
+<section class="home-section" aria-labelledby="recent-news"><h2 id="recent-news">Recent News</h2><ul class="news">${news.map(item=>`<li id="${esc(item.id)}">${item.date?`<time datetime="${esc(item.date)}">${esc(item.dateLabel)}</time>`:`<span class="news-date">${esc(item.dateLabel)}</span>`}<p>${esc(item.text)}${item.link?` <a href="${esc(item.link.url)}">${esc(item.link.label)}</a>`:''}</p></li>`).join('')}</ul></section>`;
 const peopleGroups=[
  {key:"Master's Students",title:'Master’s Students',id:'masters-students'},
  {key:'Medical Students',title:'Medical Students',id:'medical-students'},
@@ -47,7 +49,7 @@ const joiningBody=`<div class="prose"><h1>Joining the Lab</h1><p class="page-int
 for(const [slug,title,body,classes]of [['','Home',home,'home'],['people','People',peopleBody,'people-page'],['publications','Publications',pubBody,''],['research','Research',researchBody,''],['joining','Joining',joiningBody,'']]){
  const dir=path.join(dist,slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),layout(slug,title,body,classes));
 }
-const search=[{title:'Home',url:'',text:homeWelcome+' '+homeDescription},{title:'People',url:'people/',text:'Houston Claure, Principal Investigator. '+people.map(p=>p.name).filter(Boolean).join(', ')},{title:'Joining the Lab',url:'joining/',text:'Research opportunities for master’s, undergraduate, and visiting students. Contact kam6vr@virginia.edu.'},...research.map(r=>({title:r.title,url:'research/#'+r.id,text:r.summary})),...publications.map(p=>({title:p.title,url:'publications/#'+p.id,text:p.authors.join(', ')+'. '+p.venue+', '+p.year+'.'}))];
+const search=[{title:'Home',url:'',text:homeWelcome+' '+homeDescription},{title:'People',url:'people/',text:'Houston Claure, Principal Investigator. '+people.map(p=>p.name).filter(Boolean).join(', ')},{title:'Joining the Lab',url:'joining/',text:'Research opportunities for master’s, undergraduate, and visiting students. Contact kam6vr@virginia.edu.'},...news.map(item=>({title:'Recent News: '+item.dateLabel,url:'#'+item.id,text:item.text})),...research.map(r=>({title:r.title,url:'research/#'+r.id,text:r.summary})),...publications.map(p=>({title:p.title,url:'publications/#'+p.id,text:p.authors.join(', ')+'. '+p.venue+', '+p.year+'.'}))];
 fs.writeFileSync(path.join(dist,'search.json'),JSON.stringify(search));
 fs.writeFileSync(path.join(dist,'favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0056b3"/><text x="32" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="white">C</text></svg>');
 fs.writeFileSync(path.join(dist,'404.html'),layout('','Page not found','<h1>Page not found</h1><p>The page you are looking for may have moved.</p><p><a href="https://claurelab.github.io/">Return to Claure Lab</a></p>','','/'));

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lacross-ai-panel",
+    "dateLabel": "December 4, 2026",
+    "date": "2026-12-04",
+    "text": "Houston Claure will join a panel at UVA Darden’s LaCross AI Institute to discuss the lab’s work and the future of human–AI interaction.",
+    "link": {
+      "label": "Event details",
+      "url": "https://www.darden.virginia.edu/lacross-ai-institute/events/conference"
+    }
+  },
+  {
+    "id": "time-varying-agency-paper",
+    "dateLabel": "New paper",
+    "text": "Our paper, “Effects of Time-Varying Perceived Agency on Fairness Judgments Towards Robots,” is now available in IEEE Xplore.",
+    "link": {
+      "label": "Read the paper",
+      "url": "https://ieeexplore.ieee.org/abstract/document/11714861"
+    }
+  },
+  {
+    "id": "lab-launch-uva",
+    "dateLabel": "September 1",
+    "text": "The Claure Lab started at the University of Virginia."
+  }
+]

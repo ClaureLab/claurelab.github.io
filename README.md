@@ -18,6 +18,7 @@ Open http://localhost:4173/ . No packages or package installation are needed; No
 - `claure-lab/data/people.json`: member names, roles, and photo filenames.
 - `claure-lab/data/research.json`: the three research themes and related publications.
 - `claure-lab/data/publications.json`: publication records and DOI links.
+- `claure-lab/data/news.json`: homepage news items, dates, and links.
 - `claure-lab/build.mjs`: page copy and shared markup.
 - `claure-lab/styles.css`: visual design and responsive layouts.
 - `claure-lab/assets/images/`: optimized supplied photos and the research diagram from Houston’s website.
