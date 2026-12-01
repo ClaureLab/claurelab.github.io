@@ -39,12 +39,7 @@
     "subtitle": "Developing trustworthy robotic assistance for emergency care",
     "summary": "We aim to develop robots that can support people in the fast-changing environment of the emergency department. This research direction asks how robots should learn clinical teams’ preferences, communicate their capabilities and limitations, and share assistance fairly. We are interested in evaluation methods and human oversight that put patient safety and clinical workflows first. By connecting human–robot interaction with emergency medicine, we seek to understand when robotic assistance can be useful and how it should be introduced responsibly.",
     "publicationIds": [],
-    "links": [
-      {
-        "label": "Claure Lab at UVA Emergency Medicine",
-        "url": "https://research.uvaem.com/labs/claure-lab"
-      }
-    ],
+    "links": [],
     "sourceUrl": "https://research.uvaem.com/labs/claure-lab",
     "status": "Research direction"
   }
